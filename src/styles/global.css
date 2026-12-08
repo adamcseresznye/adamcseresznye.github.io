@@ -39,8 +39,12 @@
   --color-yellow: var(--theme-yellow);
   --color-magenta: var(--theme-magenta);
   --color-cyan: var(--theme-cyan);
-  --default-font-family: var(--theme-font), monospace;
+  /* Sans body text for readability; the mono theme font stays on headings, nav and code */
+  --default-font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --default-mono-font-family: var(--theme-font), monospace;
+  --font-mono: var(--theme-font), monospace;
 }
 
 header {
@@ -66,9 +70,19 @@ html {
 }
 
 body {
-  @apply transition-colors;
+  @apply transition-colors antialiased;
   font-display: block;
   font-size-adjust: from-font var(--theme-font);
+}
+
+/* All headings (page, section and post-preview titles) keep the mono theme font */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-mono tracking-tight;
 }
 
 input:focus-visible,
@@ -93,7 +107,7 @@ a {
 }
 
 a.button {
-  @apply inline-flex text-accent border-3 border-accent/30 border-double py-1.5 px-3 whitespace-nowrap hover:bg-accent/8 rounded-xl transition-colors;
+  @apply inline-flex text-sm font-mono text-accent border border-accent/35 py-1.5 px-3 whitespace-nowrap hover:bg-accent/8 hover:border-accent/60 rounded-lg transition-colors;
 }
 
 header button,
@@ -106,7 +120,7 @@ button {
 }
 
 article img {
-  @apply block max-w-full border-8 border-foreground/10 rounded-xl overflow-hidden mx-auto;
+  @apply block max-w-full border border-foreground/12 rounded-lg overflow-hidden mx-auto;
 
   &[data-pixelated] {
     image-rendering: pixelated;
@@ -114,10 +128,10 @@ article img {
 }
 
 .prose {
-  @apply text-base/7;
+  @apply text-[1.0625rem]/7.5 text-foreground/90;
 
   code:not(.expressive-code code) {
-    @apply text-sm text-foreground/90 bg-foreground/5 px-2 py-1 rounded-lg whitespace-nowrap;
+    @apply font-mono text-[0.85em] text-foreground bg-foreground/6 px-1.5 py-0.5 rounded-md whitespace-nowrap;
   }
 
   & > *:not(div.expressive-code, img, figure, video, hr, blockquote, aside),
@@ -210,7 +224,12 @@ article img {
   h4,
   h5,
   h6 {
-    @apply my-6.5 font-semibold;
+    @apply my-6.5 font-mono font-semibold tracking-tight leading-snug;
+
+    /* Keep the terminal-style # markers, but quieter */
+    &::before {
+      @apply opacity-35 font-normal;
+    }
 
     a {
       @apply underline-offset-3 text-inherit no-underline;
@@ -230,7 +249,7 @@ article img {
   }
 
   h2 {
-    @apply text-[1.6rem] text-heading2 mt-12;
+    @apply text-[1.45rem] text-heading2 mt-12;
 
     &::before {
       @apply mr-2 content-['##'];
@@ -242,7 +261,7 @@ article img {
   }
 
   h3 {
-    @apply text-2xl text-heading3 mt-10;
+    @apply text-[1.25rem] text-heading3 mt-10;
 
     &::before {
       @apply mr-2 content-['###'];
@@ -254,7 +273,7 @@ article img {
   }
 
   h4 {
-    @apply text-2xl text-heading4 mt-8;
+    @apply text-[1.125rem] text-heading4 mt-8;
 
     &::before {
       @apply mr-2 content-['####'];
@@ -266,7 +285,7 @@ article img {
   }
 
   h5 {
-    @apply text-lg text-heading5;
+    @apply text-base text-heading5;
 
     &::before {
       @apply mr-2 content-['#####'];
@@ -278,7 +297,7 @@ article img {
   }
 
   h6 {
-    @apply text-lg text-heading6;
+    @apply text-base text-heading6;
 
     &::before {
       @apply mr-2 content-['######'];
@@ -323,14 +342,14 @@ article img {
   }
 
   button {
-    @apply font-bold text-center text-accent py-1 px-4.5 border-4 border-accent rounded-xl cursor-pointer hover:bg-accent/15 transition-colors;
+    @apply font-semibold text-center text-accent py-1 px-4 border border-accent/50 rounded-lg cursor-pointer hover:bg-accent/10 transition-colors;
   }
 
   figure:not(.expressive-code figure) {
-    @apply block mx-auto rounded-xl py-2;
+    @apply block mx-auto rounded-lg py-2;
 
     figcaption {
-      @apply text-center italic;
+      @apply mt-3 text-center text-sm text-foreground/65;
     }
   }
 
@@ -340,7 +359,7 @@ article img {
   }
 
   li {
-    @apply pl-2 my-4 marker:text-list;
+    @apply pl-2 my-2.5 marker:text-list;
   }
 
   ul li {
@@ -352,7 +371,7 @@ article img {
   }
 
   hr {
-    @apply h-0.5 my-16 bg-separator border-none rounded-xl;
+    @apply h-px my-14 bg-foreground/12 border-none;
   }
 
   blockquote,
@@ -374,7 +393,7 @@ article img {
   }
 
   blockquote {
-    @apply relative bg-foreground/5 before:content-['>'] before:block before:absolute before:text-accent before:font-bold before:left-3;
+    @apply relative bg-foreground/4 text-foreground/80 before:content-['>'] before:block before:absolute before:font-mono before:text-accent/70 before:left-3;
   }
 
   aside {
@@ -558,14 +577,17 @@ article img {
     }
   }
 
-  table,
+  table {
+    @apply w-full border-collapse text-[0.95rem];
+  }
+
   th,
   td {
-    @apply border-2 border-foreground/80 p-2.5;
+    @apply border-b border-foreground/12 px-3 py-2.5 text-left;
   }
 
   th {
-    @apply uppercase text-left;
+    @apply font-mono text-xs uppercase tracking-wider text-foreground/70 border-foreground/25;
   }
 
   .katex-display {
@@ -599,7 +621,7 @@ article img {
   input,
   textarea,
   select {
-    @apply bg-transparent text-foreground border-1 border-foreground p-2.5 rounded-xl;
+    @apply bg-transparent text-foreground border border-foreground/30 p-2.5 rounded-lg;
   }
 
   input[type='checkbox'] {
