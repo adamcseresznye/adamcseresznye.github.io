@@ -12,16 +12,16 @@ const selectTheme =
 
 <header>
   <div
-    class="relative flex items-center justify-between gap-3 rounded-2xl border border-accent/20 bg-accent/5 p-1.5"
+    class="relative flex items-center justify-between gap-3 border-b border-foreground/10 pb-3"
   >
     <a
       id="logo"
       href="/"
-      class="block px-4 py-1.5 max-w-full no-underline items-center bg-accent text-background font-bold rounded-xl transition-opacity hover:opacity-90"
+      class="block py-1.5 max-w-full no-underline items-center font-mono text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
     >
-      {siteConfig.title}
+      <span class="text-accent" aria-hidden="true">~/</span>{siteConfig.title}
     </a>
-    <div class="flex items-center gap-1 rounded-xl border border-accent/15 bg-background/60 px-1">
+    <div class="flex items-center gap-1">
       <Search trailingSlashes={siteConfig.trailingSlashes} />
       {lightDarkAutoTheme && <LightDarkAutoButton />}
       {selectTheme && <SelectTheme />}
@@ -37,7 +37,7 @@ const selectTheme =
         </button>
         <ul
           id="nav-mobile-list"
-          class="invisible absolute flex flex-col bg-background shadow text-accent border-2 m-0 p-2.5 top-11.5 left-auto right-0 z-50 rounded-xl"
+          class="invisible absolute flex flex-col bg-background shadow-lg font-mono text-sm text-foreground/80 border border-foreground/12 m-0 p-2 top-11.5 left-auto right-0 z-50 rounded-lg"
         >
           {
             siteConfig.navLinks.map((link) => (
@@ -50,11 +50,11 @@ const selectTheme =
       </nav>
     </div>
   </div>
-  <nav aria-label="Menu" class="p-0 mt-4 ml-0.5 text-accent hidden sm:block">
-    <ul class="flex flex-row text-accent">
+  <nav aria-label="Menu" class="p-0 mt-3 hidden sm:block">
+    <ul class="flex flex-row gap-6 font-mono text-sm text-foreground/70">
       {
         siteConfig.navLinks.map((link) => (
-          <li class="mr-5" aria-expanded="true">
+          <li class="transition-colors hover:text-accent" aria-expanded="true">
             <NavLink link={link} />
           </li>
         ))
