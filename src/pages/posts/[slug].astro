@@ -72,7 +72,20 @@ if (postData.tags && postData.tags.length > 0) {
   author={postData.author}
   tags={postData.tags}
 >
-  <article class="max-w-full py-7.5" data-pagefind-body>
+  <article class="max-w-full" data-pagefind-body>
+    <header class="border-b border-white/10 pt-6 pb-8 md:pt-10 md:pb-10">
+      <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase">~/posts</p>
+      <h1
+        id={post.id}
+        class="mt-4 max-w-4xl font-mono text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl"
+      >
+        {postData.title}
+      </h1>
+      <div class="mt-6 flex flex-col gap-4">
+        <PostInfo post={post} />
+        {tags && <Tags tags={tags} />}
+      </div>
+    </header>
     {
       postData.coverImage && (
         <Image
@@ -80,29 +93,13 @@ if (postData.tags && postData.tags.length > 0) {
           layout="constrained"
           src={postData.coverImage.src}
           alt={postData.coverImage.alt}
-          class="w-full rounded-xl mb-5"
+          class="mt-8 w-full border border-white/10"
         />
       )
     }
-    <div class="md:mx-2">
-      <h1 id={post.id} class="mb-4 text-[1.75rem] text-heading1 font-semibold">
-        # {postData.title}
-      </h1>
-      <div class="my-2 border-l-2 border-accent/80 pl-4 py-2">
-        <PostInfo post={post} class="mb-1" />
-        {
-          tags && (
-            <div class="mt-4">
-              <Tags tags={tags} />
-            </div>
-          )
-        }
-      </div>
-    </div>
-    <!-- <hr class="border-accent/10 border-2 rounded-xl hidden lg:block" /> -->
-    <div class="flex flex-col xl:gap-1 2xl:gap-18 xl:flex-row xl:items-start">
+    <div class="flex flex-col gap-8 pt-8 xl:flex-row xl:items-start xl:gap-12">
       {postData.toc && headings.length > 0 && <TableOfContents headings={headings} />}
-      <div class="mb-5 xl:min-w-full 2xl:min-w-full prose">
+      <div class="prose mb-5 w-full max-w-3xl 2xl:max-w-4xl">
         <PostContent />
       </div>
     </div>
@@ -111,10 +108,10 @@ if (postData.tags && postData.tags.length > 0) {
     nextPostInSeries && (
       <a
         href={`/posts/${nextPostInSeries.id}`}
-        class="button justify-center -mt-8 mb-8 !whitespace-normal text-center flex gap-2 sm:gap-3 items-center"
+        class="button mt-4 mb-8 flex !whitespace-normal justify-center text-center"
       >
         <span>Next: {nextPostInSeries.data.title}</span>
-        <ChevronsRight class="size-5 hidden sm:block" />
+        <ChevronsRight class="hidden size-4 sm:block" />
       </a>
     )
   }

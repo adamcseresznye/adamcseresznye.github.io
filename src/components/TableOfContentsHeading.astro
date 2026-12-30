@@ -10,32 +10,32 @@ const {
 } = Astro.props
 ---
 
-<li class="flex items-stretch border-foreground/20">
+<li class="flex items-stretch border-white/10">
   <div class="flex items-stretch">
     {
       Array.from({ length: depth - 1 }, (_v, _k) => (
         <div class="toc-lines flex flex-col items-stretch">
-          <span class="top-box w-4 xl:w-3 basis-4 border-b-1 border-foreground/20 xl:border-foreground/15" />
-          <span class="bottom-box w-4 min-h-1/2 xl:w-3 flex-1 border-t-1 border-foreground/20 xl:border-foreground/15" />
+          <span class="top-box w-4 basis-4 border-b border-white/10 xl:w-3" />
+          <span class="bottom-box min-h-1/2 w-4 flex-1 border-t border-white/10 xl:w-3" />
         </div>
       ))
     }
   </div>
   <a
-    class="inline-block line-clamp-2 ml-3 xl:ml-2 py-1 ps-1 hover:text-accent"
+    class="ml-3 inline-block line-clamp-2 py-1 ps-1 text-neutral-400 no-underline transition-colors hover:text-accent xl:ml-2"
     href={`#${slug}`}>{text}</a
   >
 </li>
 
 <style>
   .toc-lines:first-child span {
-    border-left-width: 2px;
+    border-left-width: 1px;
   }
   li:last-child .toc-lines:first-child span.bottom-box {
     border-left-width: 0 !important;
   }
   li.active-heading a {
     color: var(--theme-accent);
-    font-weight: 600;
+    font-weight: 500;
   }
 </style>

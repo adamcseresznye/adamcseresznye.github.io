@@ -25,18 +25,22 @@ const { headings, Content: ProjectContent } = await render(project)
   description={projectData.description}
   author={projectData.author}
 >
-  <article class="max-w-full py-7.5" data-pagefind-body>
-    <div class="md:mx-2">
-      <h1 id={project.id} class="mb-4 text-[1.75rem] text-heading1 font-semibold">
-        # {projectData.title}
+  <article class="max-w-full" data-pagefind-body>
+    <header class="border-b border-white/10 pt-6 pb-8 md:pt-10 md:pb-10">
+      <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase">~/projects</p>
+      <h1
+        id={project.id}
+        class="mt-4 max-w-4xl font-mono text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl"
+      >
+        {projectData.title}
       </h1>
-      <div class="my-2 border-l-2 border-accent/80 pl-4 py-2">
-        <PostInfo post={project} class="mb-1" />
+      <div class="mt-6">
+        <PostInfo post={project} />
       </div>
-    </div>
-    <div class="flex flex-col xl:gap-1 2xl:gap-18 xl:flex-row xl:items-start">
+    </header>
+    <div class="flex flex-col gap-8 pt-8 xl:flex-row xl:items-start xl:gap-12">
       {projectData.toc && headings.length > 0 && <TableOfContents headings={headings} />}
-      <div class="mb-5 xl:min-w-full 2xl:min-w-full prose">
+      <div class="prose mb-5 w-full max-w-3xl 2xl:max-w-4xl">
         <ProjectContent />
       </div>
     </div>

@@ -6,13 +6,26 @@ interface Props {
 }
 
 const { link } = Astro.props
+const current = Astro.url.pathname
+const isActive =
+  link.url === '/'
+    ? current === '/'
+    : current === link.url || current.startsWith(`${link.url}/`)
 ---
 
 <a
-  class="no-underline underline-offset-4 hover:underline"
+  class:list={[
+    'relative inline-block py-1 text-[15px] no-underline transition-colors duration-200 lg:text-[17px]',
+    isActive ? 'text-white' : 'text-white/70 hover:text-white',
+  ]}
   rel={link.external ? 'noopener noreferrer' : undefined}
   target={link.external ? '_blank' : undefined}
   href={link.url}
 >
   {link.name}
+  {
+    isActive && (
+      <span class="absolute -bottom-1 left-0 h-px w-full bg-accent" aria-hidden="true" />
+    )
+  }
 </a>

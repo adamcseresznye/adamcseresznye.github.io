@@ -154,12 +154,12 @@ let generatedCss: string = cssLines.join('\n')
     {themeMode === 'light-dark-auto' && <LightDarkAutoThemeLoader />}
     {themeMode === 'select' && <SelectThemeLoader />}
   </head>
-  <body class="w-full h-full m-0 bg-background text-foreground">
-    <div
-      class="flex flex-col max-w-3xl min-h-screen border-accent/10 m-auto p-3 sm:py-5 sm:px-6 md:py-10"
-    >
+  <body class="w-full h-full m-0 bg-background font-sans text-foreground">
+    <div class="grid-bg pointer-events-none fixed inset-0 opacity-30" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="relative z-10 flex min-h-screen w-full flex-col">
       <Header />
-      <main class="flex flex-col py-1">
+      <main class="mx-auto flex w-full max-w-6xl grow flex-col px-6 pt-4 md:px-12 md:pt-8">
         <slot />
       </main>
       <Footer />

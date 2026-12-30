@@ -8,12 +8,12 @@ interface Props {
 const { tags } = Astro.props
 ---
 
-<div class="flex flex-wrap gap-3 text-sm">
+<div class="flex flex-wrap gap-2 font-mono text-xs tracking-[0.1em] uppercase">
   {
     tags.map((tag) => (
       <a
         href={tag.url}
-        class="py-1 px-3 bg-accent/1 hover:bg-accent/8 border-1 border-accent/20 text-accent/90 rounded-2xl transition-colors"
+        class="border border-[#f77519]/30 bg-[#612f0f]/30 px-2.5 py-1 text-[#f77519] no-underline transition-colors hover:border-[#f77519] hover:bg-[#f77519] hover:text-white"
       >
         {tag.title}
       </a>

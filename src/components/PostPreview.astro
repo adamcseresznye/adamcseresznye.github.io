@@ -25,23 +25,37 @@ const samePage = Astro.url.pathname === `${basePath}/${post.id}`
 const articleLink = samePage ? `#${post.id}` : `${basePath}/${post.id}`
 ---
 
-<article class="w-full py-5 my-1 md:my-4 border-accent/10">
-  <h1 class="mb-3 text-2xl text-heading1 font-semibold">
-    <a href={articleLink}># {post.data.title}</a>
-  </h1>
-  <PostInfo post={post} class="mb-3 mt-4" />
-  {description && <p class="pl-0.5 my-4 text-base/7 text-foreground">{description}</p>}
+<article class="group border-b border-white/10 py-6 md:py-8">
+  <PostInfo post={post} class="mb-3" />
+  <h2 class="text-xl font-bold tracking-tight md:text-2xl">
+    <a
+      href={articleLink}
+      class="text-white no-underline transition-colors group-hover:text-accent"
+    >
+      {post.data.title}
+    </a>
+  </h2>
+  {
+    description && (
+      <p class="mt-3 max-w-2xl font-sans text-base leading-relaxed text-neutral-400">
+        {description}
+      </p>
+    )
+  }
   {
     tags && (
-      <div class="mb-6">
+      <div class="mt-4">
         <Tags tags={tags} />
       </div>
     )
   }
-  <div>
-    <a class="button flex items-center !pl-3.5" href={articleLink}>
+  <div class="mt-5">
+    <a
+      class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.18em] text-accent uppercase no-underline transition-colors hover:text-white"
+      href={articleLink}
+    >
       {samePage ? 'Continue' : 'Read'}
-      <IconChevronsRight class="size-5 ml-2" />
+      <IconChevronsRight class="size-4" />
     </a>
   </div>
 </article>

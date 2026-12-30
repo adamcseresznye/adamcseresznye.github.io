@@ -4,9 +4,9 @@ import IconChevronUp from '~/icons/chevron-up.svg'
 
 <button
   hidden
-  class="scroll-up size-11 fixed flex items-center justify-center bg-background z-100 bottom-3 right-3 rounded-full border-2 border-accent/20 hover:bg-accent/10 md:size-12 md:bottom-5 md:right-5 lg:size-13 lg:bottom-6 lg:right-6"
+  class="scroll-up fixed right-4 bottom-4 z-100 flex size-10 items-center justify-center border border-white/15 bg-[#060606] transition-colors hover:border-accent hover:text-accent md:right-6 md:bottom-6 md:size-11"
 >
-  <IconChevronUp class="text-accent/50 size-8 lg:size-9" />
+  <IconChevronUp class="size-5" />
 </button>
 
 <script>
@@ -78,17 +78,14 @@ import IconChevronUp from '~/icons/chevron-up.svg'
 <style>
   /* When button appears, slide it in from the bottom */
   button.scroll-up {
-    /* also add a translate effect */
-    transform: translateY(0px);
-    /* and a transition */
-    opacity: 1;
-    transition:
-      transform 0.3s ease-in-out,
-      opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-      background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  button.scroll-up:not(.active) {
-    transform: translateY(10px);
     opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+  button.scroll-up.active {
+    opacity: 1;
+    transform: translateY(0);
   }
 </style>

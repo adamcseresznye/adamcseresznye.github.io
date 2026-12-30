@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import GitHubActivityCalendar from '~/components/GitHubActivityCalendar.astro'
 import type { FrontmatterImage } from '~/types'
+import siteConfig from '~/site.config'
 
 interface Props {
   avatarImage?: FrontmatterImage
@@ -10,28 +11,91 @@ interface Props {
 const { avatarImage, githubCalendar } = Astro.props
 ---
 
-<div class="my-6 md:mx-2">
-  <div
-    class="flex flex-col sm:flex-row items-center justify-around sm:gap-5 max-w-full mb-6"
-  >
+<section class="relative border-b border-white/10 pb-12 pt-4 md:pb-16 md:pt-10">
+  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <div class="max-w-2xl">
+      <h1
+        class="font-mono text-4xl leading-[1.05] font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+      >
+        {siteConfig.title}
+      </h1>
+      <div class="home-intro mt-6">
+        <slot />
+      </div>
+    </div>
     {
       avatarImage && (
         <Image
           priority
           src={avatarImage.src}
           alt={avatarImage.alt}
-          class="rounded-full border-8 border-accent/15 size-36 aspect-square box-content shrink-0"
-          widths={[288]}
+          class="size-28 shrink-0 border border-white/10 object-cover grayscale md:size-36"
+          widths={[224, 288]}
           height={144}
           width={144}
         />
       )
     }
-    <div>
-      <div class:list={['m-4 max-w-full prose']}>
-        <slot />
-      </div>
-    </div>
   </div>
-  {githubCalendar && <GitHubActivityCalendar username={githubCalendar} />}
-</div>
+  <div class="mt-9 flex flex-wrap items-center gap-4">
+    <a href="/projects" class="btn group">
+      <span>View Projects</span>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 27 27"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="btn-arrow"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+          fill="currentColor"></path>
+      </svg>
+    </a>
+    <a href="/scientific-research" class="btn btn-outline group">
+      <span>Scientific Research</span>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 27 27"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="btn-arrow"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+          fill="currentColor"></path>
+      </svg>
+    </a>
+  </div>
+  {
+    githubCalendar && (
+      <div class="mt-12">
+        <GitHubActivityCalendar username={githubCalendar} />
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .home-intro :global(p) {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #a1a1a1;
+  }
+  .home-intro :global(p + p) {
+    margin-top: 1rem;
+  }
+  .home-intro :global(a) {
+    color: var(--theme-accent);
+    text-underline-offset: 4px;
+  }
+  .home-intro :global(strong) {
+    color: #fff;
+    font-weight: 600;
+  }
+</style>

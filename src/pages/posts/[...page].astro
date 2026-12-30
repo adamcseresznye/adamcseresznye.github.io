@@ -18,9 +18,11 @@ const pageTitle = 'Archive' + (page.currentPage > 1 ? ` - Page ${page.currentPag
 ---
 
 <Layout title={pageTitle} description="All posts in the archive">
-  <div class="mt-2 sm:mt-0">
+  <div>
     <PageHeader />
-    {page.data.map((post) => <PostPreview post={post} />)}
+    <div class="mt-2 md:mt-4">
+      {page.data.map((post) => <PostPreview post={post} />)}
+    </div>
     <Pagination
       prevLink={page.url.prev ? page.url.prev : undefined}
       prevText="Newer Posts"

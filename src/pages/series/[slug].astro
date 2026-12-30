@@ -22,8 +22,10 @@ const { posts, seriesTitle } = Astro.props
   title={`Series: ${seriesTitle}`}
   description={`All posts in the ${seriesTitle} series`}
 >
-  <div class="mt-2 sm:mt-0">
-    <PageHeader titlePieces={['series', seriesTitle]} />
-    {posts.map((post) => <PostPreview post={post} />)}
+  <div>
+    <PageHeader title={`Series: ${seriesTitle}`} titlePieces={['series', seriesTitle]} />
+    <div class="mt-2 md:mt-4">
+      {posts.map((post) => <PostPreview post={post} />)}
+    </div>
   </div>
 </Layout>

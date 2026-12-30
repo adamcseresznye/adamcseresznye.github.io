@@ -3,25 +3,23 @@ import siteConfig from '~/site.config'
 import SocialLinks from '~/components/SocialLinks.astro'
 ---
 
-<footer
-  class="mt-auto pt-12 md:pt-16 grow-0 flex flex-col gap-5 items-center justify-between max-w-full text-sm text-foreground/60"
->
-  <div class="w-full border-t border-foreground/10" aria-hidden="true"></div>
-  {siteConfig.socialLinks && <SocialLinks socialLinks={siteConfig.socialLinks} />}
-  <div class="flex flex-col md:flex-row flex-wrap flex-1 items-center justify-center">
-    <span class="my-1">
+<footer class="mt-auto w-full px-6 pb-10 pt-12 md:px-12 md:pt-16">
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-sm text-neutral-500 md:flex-row"
+  >
+    <span class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">
       {siteConfig.author} © {new Date().getFullYear()}
     </span>
-    <span class="mx-3 hidden md:block" aria-hidden="true">·</span>
-    <span class="my-1">
-      Powered by <a
-        class="underline"
+    {siteConfig.socialLinks && <SocialLinks socialLinks={siteConfig.socialLinks} />}
+    <span class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">
+      Built with <a
+        class="text-neutral-500 no-underline transition-colors hover:text-accent"
         target="_blank"
         rel="noopener noreferrer"
         href="https://astro.build">Astro</a
       >
       & <a
-        class="underline"
+        class="text-neutral-500 no-underline transition-colors hover:text-accent"
         target="_blank"
         rel="noopener noreferrer"
         href="https://github.com/stelcodes/multiterm-astro">MultiTerm</a

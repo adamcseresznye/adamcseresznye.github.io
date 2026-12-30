@@ -15,11 +15,9 @@ const { frontmatter } = Astro.props
 ---
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
-  <div class="max-w-full py-7.5">
-    <div class="md:mx-2 mb-3">
-      <PageHeader />
-    </div>
-    <div class="mb-5 prose">
+  <div class="max-w-full">
+    <PageHeader title={frontmatter.title} />
+    <div class="prose mt-10 mb-5 max-w-3xl">
       <slot />
     </div>
   </div>

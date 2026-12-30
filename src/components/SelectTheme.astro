@@ -14,7 +14,7 @@ function kebabToTitleCase(str: string): string {
 
 <select-theme class="ms-auto" id="search">
   <button
-    class="flex size-9 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-accent/10"
+    class="flex size-9 cursor-pointer items-center justify-center transition-colors text-neutral-400 hover:bg-white/5 hover:text-white"
     aria-keyshortcuts="Control+K Meta+K"
     data-open-modal
     disabled
@@ -24,24 +24,24 @@ function kebabToTitleCase(str: string): string {
   </button>
   <dialog
     aria-label="select-theme"
-    class="text-foreground! bg-background max-h-5/6 max-w-5/6 border-double! border-4 border-accent/30 shadow-sm backdrop:backdrop-blur-sm open:flex mx-auto mt-16 mb-auto rounded-xl"
+    class="text-foreground! bg-background max-h-5/6 max-w-5/6 border! border-white/15 bg-[#060606] shadow-2xl backdrop:backdrop-blur-sm open:flex mx-auto mt-16 mb-auto"
   >
     <div class="dialog-frame flex grow flex-col gap-4 px-10 py-1 max-w-full">
       <button
         aria-roledescription="close"
-        class="cursor-pointer fixed top-2 right-2 rounded-full"
+        class="fixed top-2 right-2 cursor-pointer p-1 text-neutral-500 hover:text-white"
         data-close-modal
       >
         <IconCircleX class="size-6 text-accent/50" />
       </button>
       <ul
         id="theme-change-list"
-        class="flex flex-col bg-background text-accent m-0 p-2 rounded-xl"
+        class="m-0 flex flex-col bg-[#060606] p-2 text-accent"
       >
         {
           siteConfig.themes.include.map((theme) => (
             <li>
-              <button class="w-full rounded-lg py-1 px-2" data-theme={theme}>
+              <button class="w-full py-1 px-2" data-theme={theme}>
                 {kebabToTitleCase(theme)}
               </button>
             </li>
