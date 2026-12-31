@@ -7,7 +7,7 @@ const config: SiteConfig = {
   title: 'Adam Cseresznye',
   // The description of your site, used for SEO and RSS feed.
   description:
-    'Mass spectrometry scientist, consultant and hobby scientific software developer for analytical chemistry and biotech applications. Based in San Francisco.',
+    'Mass spectrometry scientist, consultant and scientific software developer for analytical chemistry and biotech applications. Based in San Francisco.',
   // The author of the site, used in the footer, SEO, and RSS feed.
   author: 'Adam Cseresznye',
   // Keywords for SEO, used in the meta tags.
