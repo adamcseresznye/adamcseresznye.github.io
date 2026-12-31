@@ -11,6 +11,17 @@ function getWorkUrl(work) {
   return OPENALEX_PROFILE_URL
 }
 
+function cleanVenue(name) {
+  const venue = (name ?? '').replace(/\s*\([^)]*\)\s*$/, '').trim()
+  // OpenAlex sometimes uses an institutional repository/bibliography as the
+  // "venue" (e.g. "Ghent University Academic Bibliography"). Those aren't real
+  // publication venues, so drop them.
+  if (/academic bibliography|research explorer|institutional repository/i.test(venue)) {
+    return ''
+  }
+  return venue
+}
+
 function normalizeType(type) {
   if (!type) return 'Other'
   const labels = {
@@ -49,10 +60,7 @@ export function parseOpenAlexData(author, worksResponse) {
       type: work.type ?? 'other',
       typeLabel: normalizeType(work.type),
       year: work.publication_year ?? null,
-      venue: (work.primary_location?.source?.display_name ?? '').replace(
-        /\s*\([^)]*\)\s*$/,
-        '',
-      ),
+      venue: cleanVenue(work.primary_location?.source?.display_name),
       authors: (work.authorships ?? [])
         .map((authorship) => authorship.author?.display_name)
         .filter(Boolean)

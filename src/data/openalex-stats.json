@@ -2,7 +2,7 @@
   "profileUrl": "https://openalex.org/authors/A5064657467",
   "orcidUrl": "https://orcid.org/0000-0002-8340-2771",
   "name": "Adam Cseresznye",
-  "fetchedAt": "2026-12-31T03:45:28.735Z",
+  "fetchedAt": "2026-12-31T03:57:13.447Z",
   "worksCount": 24,
   "citedByCount": 322,
   "summaryStats": {
@@ -50,7 +50,7 @@
       "type": "conference-paper",
       "typeLabel": "Conference paper",
       "year": 2026,
-      "venue": "Ghent University Academic Bibliography",
+      "venue": "",
       "authors": "Ellen De Paepe, Adam Cseresznye, Lieselot Y. Hemeryck, Tiffany De Troyer, Matthijs Vynck, Roger Peró-Gascón, Sarah De Saeger, Tim S. Nawrot, Adrian Covaci, Lynn Vanhaecke",
       "url": "https://openalex.org/W7167765771",
       "doi": null,
