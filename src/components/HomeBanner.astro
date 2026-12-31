@@ -7,73 +7,145 @@ import siteConfig from '~/site.config'
 interface Props {
   avatarImage?: FrontmatterImage
   githubCalendar?: string
+  latestPost?: { title: string; url: string }
 }
-const { avatarImage, githubCalendar } = Astro.props
+const { avatarImage, githubCalendar, latestPost } = Astro.props
+
+// Decorative mass-spectrum peaks for the right side of the hero
+const peaks = Array.from({ length: 48 }, (_, i) => {
+  const envelope = Math.exp(-Math.pow((i - 30) / 15, 2))
+  const ripple =
+    0.35 + 0.65 * Math.abs(Math.sin(i * 1.93) * Math.cos(i * 0.77 + 0.4))
+  const height = 18 + envelope * ripple * 290
+  return {
+    x: i * 11 + 6,
+    y: 330 - height,
+    height,
+    highlight: i === 29 || i === 30 || i === 31,
+  }
+})
 ---
 
-<section class="relative border-b border-white/10 pb-12 pt-4 md:pb-16 md:pt-10">
-  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-    <div class="max-w-2xl">
-      <h1
-        class="font-mono text-4xl leading-[1.05] font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+<section class="relative flex flex-col justify-center overflow-hidden pt-2 pb-14 md:pt-6 md:pb-20 lg:min-h-[78vh]">
+  {
+    latestPost && (
+      <a
+        href={latestPost.url}
+        class="group mb-10 flex items-center justify-between gap-6 border-y border-white/10 py-4 no-underline md:mb-16 md:py-5"
       >
-        {siteConfig.title}
+        <span class="flex min-w-0 items-center gap-5 md:gap-8">
+          <span class="shrink-0 font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">
+            Latest
+          </span>
+          <span class="truncate font-mono text-sm tracking-[0.14em] text-white/80 uppercase transition-colors group-hover:text-white md:text-base">
+            {latestPost.title}
+          </span>
+        </span>
+        <span class="hidden shrink-0 items-center gap-2 font-mono text-sm tracking-[0.18em] text-white/60 uppercase transition-colors group-hover:text-white sm:flex">
+          Read
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 27 27"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-3 transition-transform duration-300 group-hover:rotate-45"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+              fill="currentColor"></path>
+          </svg>
+        </span>
+      </a>
+    )
+  }
+  <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+    <div class="max-w-4xl">
+      <h1
+        class="display-title text-[clamp(4.25rem,9vw,8.5rem)]"
+      >
+        <span class="block">Adam</span>
+        <span class="block text-[#fe8a1a]">Cseresznye</span>
       </h1>
-      <div class="home-intro mt-6">
+      <div class="home-intro mt-8 max-w-xl md:mt-10">
         <slot />
       </div>
+      <div class="mt-9 flex flex-wrap items-center gap-4 md:mt-12 md:gap-5">
+        <a href="/projects" class="btn group">
+          <span>View Projects</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 27 27"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="btn-arrow"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+              fill="currentColor"></path>
+          </svg>
+        </a>
+        <a href="/scientific-research" class="btn btn-outline group">
+          <span>Scientific Research</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 27 27"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="btn-arrow"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+              fill="currentColor"></path>
+          </svg>
+        </a>
+      </div>
     </div>
-    {
-      avatarImage && (
-        <Image
-          priority
-          src={avatarImage.src}
-          alt={avatarImage.alt}
-          class="size-28 shrink-0 border border-white/10 object-cover grayscale md:size-36"
-          widths={[224, 288]}
-          height={144}
-          width={144}
-        />
-      )
-    }
-  </div>
-  <div class="mt-9 flex flex-wrap items-center gap-4">
-    <a href="/projects" class="btn group">
-      <span>View Projects</span>
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 27 27"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        class="btn-arrow"
-        aria-hidden="true"
-      >
-        <path
-          d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
-          fill="currentColor"></path>
+    <div class="pointer-events-none hidden shrink-0 lg:block" aria-hidden="true">
+      <svg viewBox="0 0 540 340" class="h-auto w-[30vw] max-w-[560px] min-w-[380px]">
+        {
+          peaks.map((peak) => (
+            <rect
+              x={peak.x}
+              y={peak.y}
+              width="3.5"
+              height={peak.height}
+              fill={peak.highlight ? '#fe6a00' : '#ffffff'}
+              opacity={peak.highlight ? 0.95 : 0.13}
+            />
+          ))
+        }
+        <line x1="0" y1="331" x2="540" y2="331" stroke="#ffffff" stroke-opacity="0.16" />
       </svg>
-    </a>
-    <a href="/scientific-research" class="btn btn-outline group">
-      <span>Scientific Research</span>
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 27 27"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        class="btn-arrow"
-        aria-hidden="true"
+      <div
+        class="mt-5 flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-neutral-600 uppercase"
       >
-        <path
-          d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
-          fill="currentColor"></path>
-      </svg>
-    </a>
+        <span>m/z</span>
+        <span>Mass spectrometry / analytics</span>
+      </div>
+    </div>
   </div>
   {
+    avatarImage && (
+      <Image
+        priority
+        src={avatarImage.src}
+        alt={avatarImage.alt}
+        class="mt-10 size-28 shrink-0 border border-white/10 object-cover grayscale md:size-36"
+        widths={[224, 288]}
+        height={144}
+        width={144}
+      />
+    )
+  }
+  {
     githubCalendar && (
-      <div class="mt-12">
+      <div class="mt-14">
         <GitHubActivityCalendar username={githubCalendar} />
       </div>
     )
@@ -87,8 +159,14 @@ const { avatarImage, githubCalendar } = Astro.props
     line-height: 1.8;
     color: #a1a1a1;
   }
+  @media (min-width: 768px) {
+    .home-intro :global(p) {
+      font-size: 1.25rem;
+      line-height: 1.75;
+    }
+  }
   .home-intro :global(p + p) {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
   }
   .home-intro :global(a) {
     color: var(--theme-accent);

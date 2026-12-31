@@ -5,6 +5,7 @@
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import '@fontsource/ibm-plex-mono/latin-600.css';
 @import '@fontsource/ibm-plex-mono/latin-700.css';
+@import '@fontsource/bebas-neue/latin-400.css';
 
 @theme {
   --color-accent: var(--theme-accent);
@@ -35,6 +36,8 @@
   --default-font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --default-mono-font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Condensed display face used on the Azulene homepage headline */
+  --font-display: 'Bebas Neue', 'IBM Plex Mono', sans-serif;
   --color-neutral-400: #a1a1a1;
   --color-neutral-500: #737373;
   --color-neutral-600: #525252;
@@ -108,7 +111,7 @@ h6 {
 /* Primary CTA, modelled on the Azulene "Partner with us" button */
 a.button,
 .btn {
-  @apply inline-flex items-center justify-center gap-3 whitespace-nowrap bg-[#f77519] px-5 py-3 font-mono text-sm font-medium uppercase tracking-[0.18em] text-background no-underline transition-colors duration-200 hover:bg-[#fe8b1a] hover:text-background;
+  @apply inline-flex items-center justify-center gap-3 whitespace-nowrap bg-[#f77519] px-6 py-3.5 font-mono text-sm font-medium uppercase tracking-[0.18em] text-background no-underline transition-colors duration-200 hover:bg-[#fe8b1a] hover:text-background md:text-[15px];
 }
 
 a.button.button-outline,
@@ -117,11 +120,16 @@ a.button.button-outline,
 }
 
 .btn .btn-arrow {
-  @apply size-3 transition-transform duration-300;
+  @apply size-3.5 transition-transform duration-300;
 }
 
 .btn:hover .btn-arrow {
   @apply rotate-45;
+}
+
+/* Condensed display headings, like the Azulene hero */
+.display-title {
+  @apply font-display font-normal uppercase leading-[0.9] tracking-[-0.01em] text-white;
 }
 
 input:focus-visible,
@@ -164,7 +172,7 @@ article img {
 }
 
 .prose {
-  @apply font-sans text-[1.0625rem]/7.5 text-neutral-400;
+  @apply font-sans text-[1.125rem]/8 text-neutral-400;
 
   strong,
   b {
@@ -274,31 +282,31 @@ article img {
   }
 
   h1 {
-    @apply text-[2rem] text-heading1 mt-8;
+    @apply text-[2.5rem] text-heading1 mt-10;
 
     .heading-anchor svg {
-      @apply size-5.5;
+      @apply size-6;
     }
   }
 
   h2 {
-    @apply text-2xl text-heading2 mt-12;
+    @apply text-3xl text-heading2 mt-14;
+
+    .heading-anchor svg {
+      @apply size-6;
+    }
+  }
+
+  h3 {
+    @apply text-2xl text-heading3 mt-10;
 
     .heading-anchor svg {
       @apply size-5.5;
     }
   }
 
-  h3 {
-    @apply text-xl text-heading3 mt-10;
-
-    .heading-anchor svg {
-      @apply size-5;
-    }
-  }
-
   h4 {
-    @apply text-[1.125rem] text-heading4 mt-8;
+    @apply text-xl text-heading4 mt-8;
 
     .heading-anchor svg {
       @apply size-5;
@@ -331,7 +339,7 @@ article img {
   blockquote,
   aside,
   .github-card {
-    @apply my-6.5;
+    @apply my-7;
   }
 
   b,
@@ -373,7 +381,7 @@ article img {
   }
 
   li {
-    @apply pl-1.5 my-2.5;
+    @apply pl-1.5 my-3.5;
   }
 
   ul li {

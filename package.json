@@ -21,6 +21,7 @@
     "@expressive-code/plugin-line-numbers": "^0.41.3",
     "@fontsource-variable/ibm-plex-sans": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^5.2.6",
+    "@fontsource/bebas-neue": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.2",
     "@pagefind/default-ui": "^1.4.0",
     "@resvg/resvg-js": "^2.6.2",

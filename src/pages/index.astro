@@ -27,12 +27,21 @@ const postsHaveTags = sortedPosts.some(
 )
 
 const postsHaveSeries = sortedPosts.some((post) => post.data.series)
+const latestPost = sortedPosts[sortedPosts.length - 1]
 ---
 
 <Layout>
   {
     HomeContent && (
-      <HomeBanner avatarImage={homeAvatarImage} githubCalendar={homeGithubCalendar}>
+      <HomeBanner
+        avatarImage={homeAvatarImage}
+        githubCalendar={homeGithubCalendar}
+        latestPost={
+          latestPost
+            ? { title: latestPost.data.title, url: `/posts/${latestPost.id}` }
+            : undefined
+        }
+      >
         <HomeContent />
       </HomeBanner>
     )

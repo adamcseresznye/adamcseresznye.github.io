@@ -73,15 +73,15 @@ if (postData.tags && postData.tags.length > 0) {
   tags={postData.tags}
 >
   <article class="max-w-full" data-pagefind-body>
-    <header class="border-b border-white/10 pt-6 pb-8 md:pt-10 md:pb-10">
-      <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase">~/posts</p>
+    <header class="border-b border-white/10 pt-6 pb-8 md:pt-12 md:pb-12">
+      <p class="font-mono text-sm tracking-[0.2em] text-accent uppercase">~/posts</p>
       <h1
         id={post.id}
-        class="mt-4 max-w-4xl font-mono text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl"
+        class="display-title mt-5 max-w-5xl text-[clamp(2.5rem,5vw,5rem)]"
       >
         {postData.title}
       </h1>
-      <div class="mt-6 flex flex-col gap-4">
+      <div class="mt-7 flex flex-col gap-5">
         <PostInfo post={post} />
         {tags && <Tags tags={tags} />}
       </div>
@@ -93,13 +93,15 @@ if (postData.tags && postData.tags.length > 0) {
           layout="constrained"
           src={postData.coverImage.src}
           alt={postData.coverImage.alt}
-          class="mt-8 w-full border border-white/10"
+          class="mt-10 w-full max-w-5xl border border-white/10"
         />
       )
     }
-    <div class="flex flex-col gap-8 pt-8 xl:flex-row xl:items-start xl:gap-12">
+    <div
+      class="flex w-full max-w-6xl flex-col gap-10 pt-10 md:pt-14 xl:flex-row xl:items-start xl:gap-14"
+    >
       {postData.toc && headings.length > 0 && <TableOfContents headings={headings} />}
-      <div class="prose mb-5 w-full max-w-3xl 2xl:max-w-4xl">
+      <div class="prose mb-6 w-full max-w-3xl 2xl:max-w-4xl">
         <PostContent />
       </div>
     </div>

@@ -13,13 +13,13 @@ const filteredHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3
 
 <details
   open
-  class="toc relative mt-5 border border-white/10 bg-[#060606] px-5 py-4 text-sm text-neutral-400 md:mx-2 xl:sticky xl:top-24 xl:order-2 xl:mx-0 xl:mt-0 xl:w-full xl:shrink-0 xl:basis-[264px] xl:border-0 xl:border-l xl:border-white/10 xl:bg-transparent xl:py-0 xl:pl-5 2xl:basis-[300px]"
+  class="toc relative mt-8 border border-white/10 bg-[#060606] px-5 py-4 text-base text-neutral-400 md:mx-2 xl:sticky xl:top-28 xl:order-2 xl:mx-0 xl:mt-0 xl:w-full xl:shrink-0 xl:basis-[264px] xl:border-0 xl:border-l xl:border-white/10 xl:bg-transparent xl:py-0 xl:pl-5 2xl:basis-[300px]"
 >
   <summary
-    class="cursor-pointer list-none font-mono text-xs font-bold tracking-[0.18em] text-accent uppercase marker:hidden [&::-webkit-details-marker]:hidden"
+    class="cursor-pointer list-none font-mono text-sm font-bold tracking-[0.18em] text-accent uppercase marker:hidden [&::-webkit-details-marker]:hidden"
     >Table of Contents</summary
   >
-  <nav class="w-full text-sm xl:-ml-1">
+  <nav class="w-full text-base xl:-ml-1">
     <ul class="mt-4 flex max-w-full flex-col">
       {filteredHeadings.map((heading) => <TOCHeading heading={heading} />)}
     </ul>

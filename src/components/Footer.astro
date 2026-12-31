@@ -3,15 +3,15 @@ import siteConfig from '~/site.config'
 import SocialLinks from '~/components/SocialLinks.astro'
 ---
 
-<footer class="mt-auto w-full px-6 pb-10 pt-12 md:px-12 md:pt-16">
+<footer class="mt-auto w-full px-6 pt-16 pb-10 md:px-12 md:pt-24 lg:px-24">
   <div
-    class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-sm text-neutral-500 md:flex-row"
+    class="flex w-full flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm text-neutral-500 md:flex-row"
   >
-    <span class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">
+    <span class="font-mono text-[13px] tracking-[0.15em] text-neutral-500 uppercase">
       {siteConfig.author} © {new Date().getFullYear()}
     </span>
     {siteConfig.socialLinks && <SocialLinks socialLinks={siteConfig.socialLinks} />}
-    <span class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">
+    <span class="font-mono text-[13px] tracking-[0.15em] text-neutral-600 uppercase">
       Built with <a
         class="text-neutral-500 no-underline transition-colors hover:text-accent"
         target="_blank"
