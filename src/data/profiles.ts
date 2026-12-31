@@ -25,10 +25,6 @@ export const researchProfiles: ResearchProfile[] = [
     url: 'https://www.semanticscholar.org/author/21020757',
   },
   {
-    name: 'Ghent University',
-    url: 'https://research.ugent.be/web/person/adam-cseresznye-0/en',
-  },
-  {
     name: 'SSRN',
     url: 'https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=6066260',
   },
