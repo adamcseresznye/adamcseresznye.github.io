@@ -7,19 +7,19 @@ import SocialLinks from '~/components/SocialLinks.astro'
   <div
     class="flex w-full flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm text-neutral-500 md:flex-row"
   >
-    <span class="font-mono text-[13px] tracking-[0.15em] text-neutral-500 uppercase">
+    <span class="font-mono text-sm tracking-[0.1em] text-neutral-400 uppercase">
       {siteConfig.author} © {new Date().getFullYear()}
     </span>
     {siteConfig.socialLinks && <SocialLinks socialLinks={siteConfig.socialLinks} />}
-    <span class="font-mono text-[13px] tracking-[0.15em] text-neutral-600 uppercase">
+    <span class="font-mono text-sm tracking-[0.1em] text-neutral-500 uppercase">
       Built with <a
-        class="text-neutral-500 no-underline transition-colors hover:text-accent"
+        class="text-neutral-400 no-underline transition-colors hover:text-accent"
         target="_blank"
         rel="noopener noreferrer"
         href="https://astro.build">Astro</a
       >
       & <a
-        class="text-neutral-500 no-underline transition-colors hover:text-accent"
+        class="text-neutral-400 no-underline transition-colors hover:text-accent"
         target="_blank"
         rel="noopener noreferrer"
         href="https://github.com/stelcodes/multiterm-astro">MultiTerm</a

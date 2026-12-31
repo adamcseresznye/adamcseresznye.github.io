@@ -1,0 +1,73 @@
+{
+  "profileUrl": "https://openalex.org/authors/A5064657467",
+  "orcidUrl": "https://orcid.org/0000-0002-8340-2771",
+  "name": "Adam Cseresznye",
+  "fetchedAt": "2026-12-31T03:45:28.735Z",
+  "worksCount": 24,
+  "citedByCount": 322,
+  "summaryStats": {
+    "hIndex": 10,
+    "i10Index": 11,
+    "twoYearMeanCitedness": 3.2857142857142856
+  },
+  "topics": [
+    {
+      "name": "Effects and risks of endocrine disrupting chemicals",
+      "count": 11
+    },
+    {
+      "name": "Toxic Organic Pollutants Impact",
+      "count": 10
+    },
+    {
+      "name": "Metabolomics and Mass Spectrometry Studies",
+      "count": 8
+    },
+    {
+      "name": "Pesticide Exposure and Toxicity",
+      "count": 4
+    },
+    {
+      "name": "Per- and polyfluoroalkyl substances research",
+      "count": 4
+    }
+  ],
+  "outputs": [
+    {
+      "title": "Chromascope: an open-source, AI-ready LC-MS workbench",
+      "type": "software",
+      "typeLabel": "Software",
+      "year": 2026,
+      "venue": "Zenodo",
+      "authors": "Adam Cseresznye",
+      "url": "https://doi.org/10.5281/zenodo.23542311",
+      "doi": "https://doi.org/10.5281/zenodo.23542311",
+      "isOpenAccess": true,
+      "citations": 0
+    },
+    {
+      "title": "A validated single-tube dual-extraction platform for combined placental metabolomics and lipidomics to investigate in utero exposures",
+      "type": "conference-paper",
+      "typeLabel": "Conference paper",
+      "year": 2026,
+      "venue": "Ghent University Academic Bibliography",
+      "authors": "Ellen De Paepe, Adam Cseresznye, Lieselot Y. Hemeryck, Tiffany De Troyer, Matthijs Vynck, Roger Peró-Gascón, Sarah De Saeger, Tim S. Nawrot, Adrian Covaci, Lynn Vanhaecke",
+      "url": "https://openalex.org/W7167765771",
+      "doi": null,
+      "isOpenAccess": false,
+      "citations": 0
+    },
+    {
+      "title": "A validated dual-extraction approach for comprehensive ultra-high performance liquid chromatography-high resolution mass spectrometry-based metabolomics and lipidomics of human placenta applied to the ENVIRONAGE birth cohort",
+      "type": "preprint",
+      "typeLabel": "Preprint",
+      "year": 2026,
+      "venue": "SSRN Electronic Journal",
+      "authors": "Adam Cseresznye, Matthijs Vynck, Liesa Engelen, Fatima den Ouden, Elias Maris, Sebastian Proost, Arnau Vich Vila, Lieselot Y. Hemeryck, Giulia Poma, Roger Peró-Gascón, Sarah De Saeger, Jeroen Raes, Tim S. Nawrot, Adrian Covaci, Lynn Vanhaecke, Ellen De Paepe",
+      "url": "https://doi.org/10.2139/ssrn.7082944",
+      "doi": "https://doi.org/10.2139/ssrn.7082944",
+      "isOpenAccess": true,
+      "citations": 0
+    }
+  ]
+}

@@ -2,11 +2,15 @@
 import Layout from '~/layouts/Layout.astro'
 import type { MarkdownLayoutProps } from 'astro'
 import PageHeader from '~/components/PageHeader.astro'
+import ResearchMetrics from '~/components/ResearchMetrics.astro'
+import Presentations from '~/components/Presentations.astro'
 
 type Props = MarkdownLayoutProps<{
   // Define frontmatter props here
   title: string
   description?: string
+  showResearchMetrics?: boolean
+  showPresentations?: boolean
 }>
 
 // Now, `frontmatter`, `url`, and other Markdown layout properties
@@ -17,8 +21,7 @@ const { frontmatter } = Astro.props
 <Layout title={frontmatter.title} description={frontmatter.description}>
   <div class="max-w-full">
     <PageHeader title={frontmatter.title} />
-    <div class="prose mt-12 mb-8 max-w-3xl">
-      <slot />
-    </div>
+    {frontmatter.showResearchMetrics && <ResearchMetrics />}
+    {frontmatter.showPresentations && <Presentations />}
   </div>
 </Layout>

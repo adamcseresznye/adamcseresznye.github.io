@@ -26,22 +26,22 @@ const peaks = Array.from({ length: 48 }, (_, i) => {
 })
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden pt-2 pb-14 md:pt-6 md:pb-20 lg:min-h-[78vh]">
+<section class="relative overflow-hidden pt-3 pb-8 md:pt-5 md:pb-12">
   {
     latestPost && (
       <a
         href={latestPost.url}
-        class="group mb-10 flex items-center justify-between gap-6 border-y border-white/10 py-4 no-underline md:mb-16 md:py-5"
+        class="group mb-10 flex items-center justify-between gap-6 border-y border-white/10 py-4 no-underline md:mb-12 md:py-5"
       >
         <span class="flex min-w-0 items-center gap-5 md:gap-8">
-          <span class="shrink-0 font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">
+          <span class="shrink-0 font-mono text-[15px] font-medium tracking-[0.14em] text-accent uppercase md:text-base">
             Latest
           </span>
-          <span class="truncate font-mono text-sm tracking-[0.14em] text-white/80 uppercase transition-colors group-hover:text-white md:text-base">
+          <span class="truncate font-mono text-[15px] tracking-[0.08em] text-white/85 uppercase transition-colors group-hover:text-white md:text-lg">
             {latestPost.title}
           </span>
         </span>
-        <span class="hidden shrink-0 items-center gap-2 font-mono text-sm tracking-[0.18em] text-white/60 uppercase transition-colors group-hover:text-white sm:flex">
+        <span class="hidden shrink-0 items-center gap-2 font-mono text-[15px] tracking-[0.14em] text-white/70 uppercase transition-colors group-hover:text-white sm:flex md:text-base">
           Read
           <svg
             width="18"
@@ -60,18 +60,20 @@ const peaks = Array.from({ length: 48 }, (_, i) => {
       </a>
     )
   }
-  <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-    <div class="max-w-4xl">
+  <div
+    class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-10"
+  >
+    <div class="min-w-0">
       <h1
         class="display-title text-[clamp(4.25rem,9vw,8.5rem)]"
       >
         <span class="block">Adam</span>
         <span class="block text-[#fe8a1a]">Cseresznye</span>
       </h1>
-      <div class="home-intro mt-8 max-w-xl md:mt-10">
+      <div class="home-intro mt-7 max-w-2xl md:mt-9">
         <slot />
       </div>
-      <div class="mt-9 flex flex-wrap items-center gap-4 md:mt-12 md:gap-5">
+      <div class="mt-8 flex flex-wrap items-center gap-4 md:mt-10 md:gap-5">
         <a href="/projects" class="btn group">
           <span>View Projects</span>
           <svg
@@ -106,8 +108,8 @@ const peaks = Array.from({ length: 48 }, (_, i) => {
         </a>
       </div>
     </div>
-    <div class="pointer-events-none hidden shrink-0 lg:block" aria-hidden="true">
-      <svg viewBox="0 0 540 340" class="h-auto w-[30vw] max-w-[560px] min-w-[380px]">
+    <div class="pointer-events-none hidden min-w-0 justify-end lg:flex" aria-hidden="true">
+      <svg viewBox="0 0 540 340" class="h-auto w-full max-w-[540px]">
         {
           peaks.map((peak) => (
             <rect
@@ -116,18 +118,12 @@ const peaks = Array.from({ length: 48 }, (_, i) => {
               width="3.5"
               height={peak.height}
               fill={peak.highlight ? '#fe6a00' : '#ffffff'}
-              opacity={peak.highlight ? 0.95 : 0.13}
+              opacity={peak.highlight ? 0.95 : 0.15}
             />
           ))
         }
-        <line x1="0" y1="331" x2="540" y2="331" stroke="#ffffff" stroke-opacity="0.16" />
+        <line x1="0" y1="331" x2="540" y2="331" stroke="#ffffff" stroke-opacity="0.18" />
       </svg>
-      <div
-        class="mt-5 flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-neutral-600 uppercase"
-      >
-        <span>m/z</span>
-        <span>Mass spectrometry / analytics</span>
-      </div>
     </div>
   </div>
   {

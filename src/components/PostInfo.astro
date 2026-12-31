@@ -6,9 +6,11 @@ import type { Collation } from '~/types'
 interface Props {
   post: CollectionEntry<'posts'> | CollectionEntry<'projects'>
   class?: string
+  /** Stack the metadata vertically on large screens (for the left metadata rail) */
+  stacked?: boolean
 }
 
-const { post, class: className } = Astro.props
+const { post, class: className, stacked = false } = Astro.props
 const { remarkPluginFrontmatter } = await render(post)
 const { minutesRead } = remarkPluginFrontmatter
 const seriesFrontmatter = post.data.series
@@ -30,10 +32,15 @@ if (seriesFrontmatter) {
 <div
   class:list={[
     className,
-    'font-mono text-[13px] tracking-[0.12em] text-neutral-500 uppercase md:text-sm',
+    'font-mono text-sm tracking-[0.08em] text-neutral-400 uppercase md:text-[15px]',
   ]}
 >
-  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+  <div
+    class:list={[
+      'flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2',
+      stacked && 'lg:flex-col lg:items-start lg:gap-1.5',
+    ]}
+  >
     {
       series && seriesPostNumber && seriesTotal && (
         <a
@@ -44,18 +51,33 @@ if (seriesFrontmatter) {
         </a>
       )
     }
-    <div class="flex shrink-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+    <div
+      class:list={[
+        'flex shrink-0 flex-wrap items-center gap-x-2.5 gap-y-1',
+        stacked && 'lg:flex-col lg:items-start lg:gap-1.5',
+      ]}
+    >
       <time class="text-[#f77519]">{dateString(post.data.published)}</time>
       {
         post.data.author && (
-          <span class="before:mr-2.5 before:text-neutral-600 before:content-['·']">
+          <span
+            class:list={[
+              "before:mr-2.5 before:text-neutral-500 before:content-['·']",
+              stacked && 'lg:before:hidden',
+            ]}
+          >
             {post.data.author}
           </span>
         )
       }
       {
         minutesRead && (
-          <span class="before:mr-2.5 before:text-neutral-600 before:content-['·']">
+          <span
+            class:list={[
+              "before:mr-2.5 before:text-neutral-500 before:content-['·']",
+              stacked && 'lg:before:hidden',
+            ]}
+          >
             {minutesRead}
           </span>
         )

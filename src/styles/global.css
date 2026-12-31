@@ -1,11 +1,8 @@
 @import 'tailwindcss';
 @import 'katex/dist/katex.css';
-@import '@fontsource-variable/ibm-plex-sans';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
-@import '@fontsource/ibm-plex-mono/latin-600.css';
-@import '@fontsource/ibm-plex-mono/latin-700.css';
-@import '@fontsource/bebas-neue/latin-400.css';
+
+/* @font-face declarations live in Layout.astro so fonts can be preloaded and
+   use font-display: block (no fallback-font flash on page load). */
 
 @theme {
   --color-accent: var(--theme-accent);
@@ -64,6 +61,67 @@
   left: 0;
 }
 
+/* Pointer-following effects (fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .grid-bg-glow {
+    background-image:
+      linear-gradient(90deg, rgba(254, 106, 0, 0.9) 1px, transparent 1px),
+      linear-gradient(rgba(254, 106, 0, 0.9) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(
+      260px circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 42%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      260px circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 42%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: mask-image;
+  }
+
+  .grid-bg-glow.is-active {
+    opacity: 0.5;
+  }
+
+  .pointer-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 760px;
+    height: 760px;
+    margin: -380px 0 0 -380px;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgba(254, 106, 0, 0.14) 0%,
+      rgba(254, 106, 0, 0.055) 34%,
+      rgba(254, 106, 0, 0) 68%
+    );
+    transform: translate3d(var(--pointer-x, 50vw), var(--pointer-y, 50vh), 0);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform;
+  }
+
+  .pointer-glow.is-active {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pointer-glow,
+  .grid-bg-glow {
+    display: none;
+  }
+}
+
 header {
   view-transition-name: none;
 }
@@ -85,7 +143,6 @@ html {
 
 body {
   @apply selection:bg-accent selection:text-background antialiased;
-  font-display: block;
   background-color: var(--theme-background);
 }
 
@@ -94,14 +151,14 @@ body {
   color: var(--theme-background);
 }
 
-/* All headings (page, section and post-preview titles) use IBM Plex Mono Bold */
+/* All headings (page, section and post-preview titles) use the display face */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  @apply font-mono font-bold tracking-tight text-white;
+  @apply font-display font-normal tracking-[-0.01em] text-white uppercase;
 }
 
 .social-link {
@@ -274,7 +331,7 @@ article img {
   h4,
   h5,
   h6 {
-    @apply my-6.5 font-mono font-bold tracking-tight leading-snug text-white;
+    @apply my-5 font-display font-normal tracking-[-0.01em] leading-[1.05] text-white uppercase;
 
     a {
       @apply underline-offset-3 text-inherit no-underline;
@@ -282,7 +339,7 @@ article img {
   }
 
   h1 {
-    @apply text-[2.5rem] text-heading1 mt-10;
+    @apply text-[2.75rem] text-heading1 mt-10;
 
     .heading-anchor svg {
       @apply size-6;
@@ -290,7 +347,7 @@ article img {
   }
 
   h2 {
-    @apply text-3xl text-heading2 mt-14;
+    @apply text-4xl text-heading2 mt-14;
 
     .heading-anchor svg {
       @apply size-6;
@@ -298,7 +355,7 @@ article img {
   }
 
   h3 {
-    @apply text-2xl text-heading3 mt-10;
+    @apply text-3xl text-heading3 mt-10;
 
     .heading-anchor svg {
       @apply size-5.5;
@@ -306,7 +363,7 @@ article img {
   }
 
   h4 {
-    @apply text-xl text-heading4 mt-8;
+    @apply text-2xl text-heading4 mt-8;
 
     .heading-anchor svg {
       @apply size-5;
@@ -314,7 +371,7 @@ article img {
   }
 
   h5 {
-    @apply text-base text-heading5;
+    @apply text-xl text-heading5;
 
     .heading-anchor svg {
       @apply size-4.5;
@@ -322,7 +379,7 @@ article img {
   }
 
   h6 {
-    @apply text-base text-heading6;
+    @apply text-lg text-heading6;
 
     .heading-anchor svg {
       @apply size-4.5;

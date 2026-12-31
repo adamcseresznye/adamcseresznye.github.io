@@ -1,0 +1,356 @@
+---
+import fallbackScholar from '~/data/scholar-stats.json'
+import fallbackOpenAlex from '~/data/openalex-stats.json'
+import { fetchScholarStats, type ScholarStats } from '~/lib/scholar.mjs'
+import { fetchOpenAlexStats, type OpenAlexStats } from '~/lib/openalex.mjs'
+import { mergePublications } from '~/lib/publications'
+
+let scholar: ScholarStats = fallbackScholar as ScholarStats
+let openAlex: OpenAlexStats = fallbackOpenAlex as OpenAlexStats
+let scholarLive = false
+let openAlexLive = false
+
+try {
+  scholar = await fetchScholarStats()
+  scholarLive = true
+} catch (error) {
+  console.warn(
+    `[research-metrics] Live Google Scholar fetch failed (${(error as Error).message}); using cached data from ${fallbackScholar.fetchedAt}.`,
+  )
+}
+
+try {
+  openAlex = await fetchOpenAlexStats()
+  openAlexLive = true
+} catch (error) {
+  console.warn(
+    `[research-metrics] Live OpenAlex fetch failed (${(error as Error).message}); using cached data from ${fallbackOpenAlex.fetchedAt}.`,
+  )
+}
+
+const metrics = [
+  { label: 'Citations', value: scholar.metrics.citations.all, since: scholar.metrics.citations.since },
+  { label: 'h-index', value: scholar.metrics.hIndex.all, since: scholar.metrics.hIndex.since },
+  { label: 'i10-index', value: scholar.metrics.i10Index.all, since: scholar.metrics.i10Index.since },
+]
+
+const works = mergePublications(scholar, openAlex).sort(
+  (a, b) => b.citations - a.citations || (b.year ?? 0) - (a.year ?? 0),
+)
+
+const topics = openAlex.topics ?? []
+
+const updatedAt = new Date(
+  Math.max(new Date(scholar.fetchedAt).getTime(), new Date(openAlex.fetchedAt).getTime()),
+).toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+---
+
+<section
+  class="mx-auto mt-12 w-full max-w-4xl"
+  aria-label="Research metrics and publications"
+>
+  <div class="border border-white/10 bg-[#060606]/85">
+    <div
+      class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-white/10 px-5 py-4 md:px-7"
+    >
+      <span
+        class="flex items-center gap-3 font-mono text-sm font-medium tracking-[0.14em] text-white uppercase"
+      >
+        <span class="size-2 bg-accent" aria-hidden="true"></span>
+        Research metrics &amp; publications
+      </span>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a
+          href={scholar.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-2 font-mono text-sm tracking-[0.12em] text-accent uppercase no-underline transition-colors hover:text-white"
+        >
+          Google Scholar
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 27 27"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-3 transition-transform duration-300 group-hover:rotate-45"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+              fill="currentColor"></path>
+          </svg>
+        </a>
+        <a
+          href={openAlex.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-2 font-mono text-sm tracking-[0.12em] text-accent uppercase no-underline transition-colors hover:text-white"
+        >
+          OpenAlex
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 27 27"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-3 transition-transform duration-300 group-hover:rotate-45"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+              fill="currentColor"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <dl class="grid grid-cols-3 divide-x divide-white/10">
+      {
+        metrics.map((metric) => (
+          <div class="px-3 py-5 sm:px-6 sm:py-6 md:px-7 md:py-7">
+            <dd class="display-title text-[2.75rem] leading-[0.85] text-white sm:text-6xl md:text-7xl">
+              {metric.value}
+            </dd>
+            <dt class="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
+              <span class="font-mono text-[13px] tracking-[0.12em] text-neutral-300 uppercase sm:text-sm">
+                {metric.label}
+              </span>
+              <span class="font-mono text-xs text-[#f77519] sm:text-sm">
+                {metric.since} since {scholar.sinceYear}
+              </span>
+            </dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    {
+      topics.length > 0 && (
+        <div class="border-t border-white/10 px-5 py-5 md:px-7 md:py-6">
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 class="display-title text-2xl md:text-3xl">Research topics</h2>
+            <span class="font-mono text-sm text-neutral-400">via OpenAlex</span>
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            {topics.map((topic) => (
+              <li class="flex items-center gap-2.5 border border-white/10 bg-[#0b0b0b] px-3.5 py-2 font-mono text-sm text-neutral-200">
+                {topic.name}
+                <span class="font-mono text-[13px] font-semibold text-[#f77519]">
+                  {topic.count}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="border-t border-white/10 px-5 py-6 md:px-7 md:py-7">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 class="display-title text-2xl md:text-3xl">Publications</h2>
+          <span class="font-mono text-sm text-neutral-400">{works.length} works</span>
+        </div>
+        <div
+          class="flex items-center gap-4 font-mono text-[13px] tracking-[0.1em] uppercase sm:text-sm"
+        >
+          <span class="text-neutral-500">Sort by</span>
+          <button
+            type="button"
+            data-scholar-sort="citations"
+            aria-pressed="true"
+            class="scholar-sort-btn is-active cursor-pointer pb-0.5 text-neutral-400 transition-colors hover:text-white"
+          >
+            Most cited
+          </button>
+          <button
+            type="button"
+            data-scholar-sort="year"
+            aria-pressed="false"
+            class="scholar-sort-btn cursor-pointer pb-0.5 text-neutral-400 transition-colors hover:text-white"
+          >
+            Newest
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="mt-5 hidden grid-cols-[minmax(0,1fr)_68px_104px] gap-x-6 border-t border-white/10 pt-3 pb-1 font-mono text-[13px] tracking-[0.12em] text-neutral-500 uppercase md:grid"
+        aria-hidden="true"
+      >
+        <span>Publication</span>
+        <span class="text-right">Year</span>
+        <span class="text-right">Cited by</span>
+      </div>
+
+      <ol id="scholar-publications" data-scholar-list class="flex flex-col">
+        {
+          works.map((work, index) => (
+            <li
+              class:list={[
+                'grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-t border-white/10 py-4 md:grid-cols-[minmax(0,1fr)_68px_104px] md:gap-x-6',
+                index >= 5 && 'scholar-row-extra',
+              ]}
+              data-scholar-row
+              data-citations={work.citations}
+              data-year={work.year ?? 0}
+            >
+              <div class="min-w-0">
+                {work.typeLabel && (
+                  <span class="mb-2 inline-block border border-[#f77519]/40 bg-[#612f0f]/35 px-2.5 py-1 font-mono text-xs tracking-[0.08em] text-[#f77519] uppercase md:text-[13px]">
+                    {work.typeLabel}
+                  </span>
+                )}
+                <a
+                  href={work.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block font-sans text-base leading-snug font-medium text-white no-underline transition-colors hover:text-accent md:text-[17px]"
+                >
+                  {work.title}
+                </a>
+                {work.authors && (
+                  <div class="mt-1.5 font-mono text-sm text-neutral-400">{work.authors}</div>
+                )}
+                <div class="mt-0.5 font-mono text-sm text-neutral-500">
+                  {work.venue}
+                  <span class="md:hidden">
+                    {work.venue && work.year ? ' · ' : ''}
+                    {work.year ?? ''}
+                  </span>
+                </div>
+              </div>
+              <span class="hidden text-right font-mono text-sm text-neutral-300 md:block">
+                {work.year ?? '—'}
+              </span>
+              <span class="text-right font-mono text-sm whitespace-nowrap text-[#f77519] md:text-neutral-300">
+                {work.citations}<span class="md:hidden"> cites</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-5 flex justify-center">
+        <button
+          type="button"
+          data-scholar-toggle
+          aria-expanded="false"
+          aria-controls="scholar-publications"
+          class="group inline-flex cursor-pointer items-center gap-2.5 border border-white/15 px-5 py-2.5 font-mono text-sm tracking-[0.12em] text-white/80 uppercase transition-colors hover:border-accent hover:text-accent"
+        >
+          <span data-scholar-toggle-label>Show all {works.length} publications</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4 transition-transform duration-300"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6l5 5 5-5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/10 px-5 py-3.5 font-mono text-[13px] text-neutral-400 md:px-7"
+    >
+      <span>
+        Sources: Google Scholar (metrics &amp; works) &amp; OpenAlex (topics &amp; additional
+        outputs) · refreshed automatically
+      </span>
+      <span>
+        Last updated {updatedAt}{scholarLive && openAlexLive ? '' : ' (partly cached)'}
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-scholar-list]')
+  const sortButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-scholar-sort]'),
+  )
+  const toggleButton = document.querySelector<HTMLButtonElement>('[data-scholar-toggle]')
+  const toggleLabel = document.querySelector<HTMLElement>('[data-scholar-toggle-label]')
+
+  if (list) {
+    const PREVIEW_COUNT = 5
+    let expanded = false
+
+    const getRows = () =>
+      Array.from(list.querySelectorAll<HTMLElement>('[data-scholar-row]'))
+
+    const applyVisibility = () => {
+      const rows = getRows()
+      rows.forEach((row, index) => {
+        row.classList.toggle('scholar-row-extra', !expanded && index >= PREVIEW_COUNT)
+      })
+      if (toggleButton) {
+        toggleButton.setAttribute('aria-expanded', expanded ? 'true' : 'false')
+      }
+      if (toggleLabel) {
+        toggleLabel.textContent = expanded
+          ? 'Show fewer publications'
+          : `Show all ${rows.length} publications`
+      }
+    }
+
+    const sortBy = (key: 'citations' | 'year') => {
+      const rows = getRows()
+      rows.sort((a, b) => {
+        const primary = Number(b.dataset[key] ?? 0) - Number(a.dataset[key] ?? 0)
+        if (primary !== 0) return primary
+        return Number(b.dataset.citations ?? 0) - Number(a.dataset.citations ?? 0)
+      })
+      for (const row of rows) list.appendChild(row)
+      applyVisibility()
+    }
+
+    for (const button of sortButtons) {
+      button.addEventListener('click', () => {
+        const key = button.dataset.scholarSort as 'citations' | 'year'
+        sortBy(key)
+        for (const other of sortButtons) {
+          const active = other === button
+          other.classList.toggle('is-active', active)
+          other.setAttribute('aria-pressed', active ? 'true' : 'false')
+        }
+      })
+    }
+
+    toggleButton?.addEventListener('click', () => {
+      expanded = !expanded
+      applyVisibility()
+    })
+
+    applyVisibility()
+  }
+</script>
+
+<style>
+  .scholar-sort-btn.is-active {
+    color: #fe6a00;
+  }
+
+  .scholar-row-extra {
+    display: none;
+  }
+
+  [data-scholar-toggle][aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+</style>

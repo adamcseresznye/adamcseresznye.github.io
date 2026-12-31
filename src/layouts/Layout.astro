@@ -7,6 +7,24 @@ import SelectThemeLoader from '~/components/SelectThemeLoader.astro'
 import siteConfig from '~/site.config'
 import { pick, resolveThemeColorStyles } from '~/utils'
 import crypto from 'crypto'
+import bebasLatin from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url'
+import plexSansLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url'
+import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url'
+import plexMono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url'
+import plexMono600 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url'
+import plexMono700 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2?url'
+
+const latinRange =
+  'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
+
+const fontFacesCss = `
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(${bebasLatin}) format('woff2');unicode-range:${latinRange}}
+@font-face{font-family:'IBM Plex Sans Variable';font-style:normal;font-weight:100 700;font-display:block;src:url(${plexSansLatin}) format('woff2-variations');unicode-range:${latinRange}}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:block;src:url(${plexMono400}) format('woff2');unicode-range:${latinRange}}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:block;src:url(${plexMono500}) format('woff2');unicode-range:${latinRange}}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:block;src:url(${plexMono600}) format('woff2');unicode-range:${latinRange}}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:block;src:url(${plexMono700}) format('woff2');unicode-range:${latinRange}}
+`
 
 interface Props {
   title?: string
@@ -148,6 +166,13 @@ let generatedCss: string = cssLines.join('\n')
       title={siteConfig.title}
       href={new URL('rss.xml', Astro.site)}
     />
+    <link rel="preload" href={bebasLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono700} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFacesCss}></style>
     <title>{pageTitle}</title>
     <style is:global define:vars={baseCssVars}></style>
     <style is:inline set:html={generatedCss}></style>
@@ -156,6 +181,11 @@ let generatedCss: string = cssLines.join('\n')
   </head>
   <body class="w-full h-full m-0 bg-background font-sans text-foreground">
     <div class="grid-bg pointer-events-none fixed inset-0 opacity-30" aria-hidden="true"></div>
+    <div
+      class="grid-bg grid-bg-glow pointer-events-none fixed inset-0"
+      aria-hidden="true"
+    ></div>
+    <div class="pointer-glow" aria-hidden="true"></div>
     <div class="noise-overlay" aria-hidden="true"></div>
     <div class="relative z-10 flex min-h-screen w-full flex-col">
       <Header />
@@ -164,5 +194,62 @@ let generatedCss: string = cssLines.join('\n')
       </main>
       <Footer />
     </div>
+    <script>
+    function initPointerEffects() {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!finePointer || reduceMotion) return
+
+      const root = document.documentElement
+      const glow = document.querySelector<HTMLElement>('.pointer-glow')
+      const gridGlow = document.querySelector<HTMLElement>('.grid-bg-glow')
+      if (!glow || !gridGlow) return
+
+      let targetX = window.innerWidth / 2
+      let targetY = window.innerHeight / 2
+      let glowX = targetX
+      let glowY = targetY
+      let active = false
+
+      const setActive = (on: boolean) => {
+        active = on
+        glow.classList.toggle('is-active', on)
+        gridGlow.classList.toggle('is-active', on)
+      }
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
+          targetX = e.clientX
+          targetY = e.clientY
+          if (!active) {
+            glowX = targetX
+            glowY = targetY
+            root.style.setProperty('--pointer-x', `${glowX}px`)
+            root.style.setProperty('--pointer-y', `${glowY}px`)
+            setActive(true)
+          }
+        },
+        { passive: true },
+      )
+
+      document.documentElement.addEventListener('mouseleave', () => setActive(false))
+      window.addEventListener('blur', () => setActive(false))
+
+      const render = () => {
+        if (active) {
+          glowX += (targetX - glowX) * 0.14
+          glowY += (targetY - glowY) * 0.14
+          root.style.setProperty('--pointer-x', `${glowX.toFixed(1)}px`)
+          root.style.setProperty('--pointer-y', `${glowY.toFixed(1)}px`)
+        }
+        requestAnimationFrame(render)
+      }
+      requestAnimationFrame(render)
+    }
+
+    initPointerEffects()
+  </script>
   </body>
 </html>

@@ -39,7 +39,7 @@ const { headings, Content: ProjectContent } = await render(project)
       </div>
     </header>
     <div
-      class="flex w-full max-w-6xl flex-col gap-10 pt-10 md:pt-14 xl:flex-row xl:items-start xl:gap-14"
+      class="mx-auto flex w-full max-w-6xl flex-col gap-10 pt-10 md:pt-14 xl:flex-row xl:items-start xl:gap-14"
     >
       {projectData.toc && headings.length > 0 && <TableOfContents headings={headings} />}
       <div class="prose mb-6 w-full max-w-3xl 2xl:max-w-4xl">
