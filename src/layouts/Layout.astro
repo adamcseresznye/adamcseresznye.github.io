@@ -196,9 +196,8 @@ let generatedCss: string = cssLines.join('\n')
     </div>
     <script>
     function initPointerEffects() {
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (!finePointer || reduceMotion) return
+      if (reduceMotion) return
 
       const root = document.documentElement
       const glow = document.querySelector<HTMLElement>('.pointer-glow')
@@ -217,22 +216,49 @@ let generatedCss: string = cssLines.join('\n')
         gridGlow.classList.toggle('is-active', on)
       }
 
+      const moveTo = (x: number, y: number) => {
+        targetX = x
+        targetY = y
+        if (!active) {
+          glowX = targetX
+          glowY = targetY
+          root.style.setProperty('--pointer-x', `${glowX}px`)
+          root.style.setProperty('--pointer-y', `${glowY}px`)
+          setActive(true)
+        }
+      }
+
       window.addEventListener(
         'pointermove',
         (e) => {
           if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
-          targetX = e.clientX
-          targetY = e.clientY
-          if (!active) {
-            glowX = targetX
-            glowY = targetY
-            root.style.setProperty('--pointer-x', `${glowX}px`)
-            root.style.setProperty('--pointer-y', `${glowY}px`)
-            setActive(true)
-          }
+          moveTo(e.clientX, e.clientY)
         },
         { passive: true },
       )
+
+      // Touch: follow the finger while it is on the screen, hide on release.
+      window.addEventListener(
+        'touchstart',
+        (e) => {
+          const touch = e.touches[0]
+          if (touch) moveTo(touch.clientX, touch.clientY)
+        },
+        { passive: true },
+      )
+
+      window.addEventListener(
+        'touchmove',
+        (e) => {
+          const touch = e.touches[0]
+          if (touch) moveTo(touch.clientX, touch.clientY)
+        },
+        { passive: true },
+      )
+
+      const endTouch = () => setActive(false)
+      window.addEventListener('touchend', endTouch, { passive: true })
+      window.addEventListener('touchcancel', endTouch, { passive: true })
 
       document.documentElement.addEventListener('mouseleave', () => setActive(false))
       window.addEventListener('blur', () => setActive(false))

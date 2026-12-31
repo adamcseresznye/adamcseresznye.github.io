@@ -61,64 +61,74 @@
   left: 0;
 }
 
-/* Pointer-following effects (fine pointers only) */
-@media (hover: hover) and (pointer: fine) {
-  .grid-bg-glow {
-    background-image:
-      linear-gradient(90deg, rgba(254, 106, 0, 0.9) 1px, transparent 1px),
-      linear-gradient(rgba(254, 106, 0, 0.9) 1px, transparent 1px);
-    background-size: 60px 60px;
-    -webkit-mask-image: radial-gradient(
-      260px circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
-      #000 0%,
-      rgba(0, 0, 0, 0.45) 42%,
-      transparent 72%
-    );
-    mask-image: radial-gradient(
-      260px circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
-      #000 0%,
-      rgba(0, 0, 0, 0.45) 42%,
-      transparent 72%
-    );
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    will-change: mask-image;
-  }
+/* Pointer/touch-following effects */
+.grid-bg-glow {
+  --glow-radius: 260px;
+  background-image:
+    linear-gradient(90deg, rgba(254, 106, 0, 0.9) 1px, transparent 1px),
+    linear-gradient(rgba(254, 106, 0, 0.9) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(
+    var(--glow-radius) circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    var(--glow-radius) circle at var(--pointer-x, 50vw) var(--pointer-y, 50vh),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: mask-image;
+}
 
-  .grid-bg-glow.is-active {
-    opacity: 0.5;
-  }
+.grid-bg-glow.is-active {
+  opacity: 0.5;
+}
 
-  .pointer-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 760px;
-    height: 760px;
-    margin: -380px 0 0 -380px;
-    pointer-events: none;
-    background: radial-gradient(
-      circle,
-      rgba(254, 106, 0, 0.14) 0%,
-      rgba(254, 106, 0, 0.055) 34%,
-      rgba(254, 106, 0, 0) 68%
-    );
-    transform: translate3d(var(--pointer-x, 50vw), var(--pointer-y, 50vh), 0);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    will-change: transform;
-  }
+.pointer-glow {
+  --pointer-size: 760px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--pointer-size);
+  height: var(--pointer-size);
+  margin: calc(var(--pointer-size) / -2) 0 0 calc(var(--pointer-size) / -2);
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(254, 106, 0, 0.14) 0%,
+    rgba(254, 106, 0, 0.055) 34%,
+    rgba(254, 106, 0, 0) 68%
+  );
+  transform: translate3d(var(--pointer-x, 50vw), var(--pointer-y, 50vh), 0);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
 
-  .pointer-glow.is-active {
-    opacity: 1;
-  }
+.pointer-glow.is-active {
+  opacity: 1;
 }
 
 @media (hover: none), (pointer: coarse) {
-  .pointer-glow,
+  /* Touch screens have no hover glow to illuminate the lattice, and the
+     default 30% opacity is almost invisible on phone displays. Make the base
+     grid slightly stronger there, and use a tighter glow radius. */
+  .grid-bg {
+    opacity: 0.55;
+  }
+
   .grid-bg-glow {
-    display: none;
+    --glow-radius: 190px;
+  }
+
+  .pointer-glow {
+    --pointer-size: 540px;
   }
 }
 
