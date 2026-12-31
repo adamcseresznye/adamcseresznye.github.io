@@ -32,4 +32,5 @@ export function fetchScholarStats(options?: {
   maxAgeMs?: number
   timeoutMs?: number
   force?: boolean
+  retries?: number
 }): Promise<ScholarStats>

@@ -7,12 +7,9 @@ import { mergePublications } from '~/lib/publications'
 
 let scholar: ScholarStats = fallbackScholar as ScholarStats
 let openAlex: OpenAlexStats = fallbackOpenAlex as OpenAlexStats
-let scholarLive = false
-let openAlexLive = false
 
 try {
   scholar = await fetchScholarStats()
-  scholarLive = true
 } catch (error) {
   console.warn(
     `[research-metrics] Live Google Scholar fetch failed (${(error as Error).message}); using cached data from ${fallbackScholar.fetchedAt}.`,
@@ -21,7 +18,6 @@ try {
 
 try {
   openAlex = await fetchOpenAlexStats()
-  openAlexLive = true
 } catch (error) {
   console.warn(
     `[research-metrics] Live OpenAlex fetch failed (${(error as Error).message}); using cached data from ${fallbackOpenAlex.fetchedAt}.`,
@@ -228,9 +224,7 @@ const updatedAt = new Date(
         Sources: Google Scholar (metrics &amp; works) &amp; OpenAlex (topics &amp; additional
         outputs) · refreshed automatically
       </span>
-      <span>
-        Last updated {updatedAt}{scholarLive && openAlexLive ? '' : ' (partly cached)'}
-      </span>
+      <span>Last updated {updatedAt}</span>
     </div>
   </div>
 </section>

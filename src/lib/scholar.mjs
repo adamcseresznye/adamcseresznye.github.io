@@ -96,38 +96,50 @@ let cache = null
  * Fetch the Google Scholar profile and parse the stats.
  * Results are cached in memory for `maxAgeMs` so dev-server reloads don't hammer Scholar.
  */
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 export async function fetchScholarStats({
   maxAgeMs = 6 * 60 * 60 * 1000,
   timeoutMs = 15000,
   force = false,
+  retries = 3,
 } = {}) {
   if (!force && cache && Date.now() - new Date(cache.fetchedAt).getTime() < maxAgeMs) {
     return cache
   }
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    const res = await fetch(SCHOLAR_FETCH_URL, {
-      headers: {
-        'User-Agent': USER_AGENT,
-        'Accept-Language': 'en-US,en;q=0.9',
-        Accept: 'text/html,application/xhtml+xml',
-      },
-      redirect: 'follow',
-      signal: controller.signal,
-    })
-    if (!res.ok) {
-      throw new Error(`Google Scholar responded with HTTP ${res.status}`)
+  let lastError
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeoutMs)
+    try {
+      const res = await fetch(SCHOLAR_FETCH_URL, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          'Accept-Language': 'en-US,en;q=0.9',
+          Accept: 'text/html,application/xhtml+xml',
+        },
+        redirect: 'follow',
+        signal: controller.signal,
+      })
+      if (!res.ok) {
+        throw new Error(`Google Scholar responded with HTTP ${res.status}`)
+      }
+      const html = await res.text()
+      if (!html.includes('gsc_rsb_st') && /captcha|unusual traffic|not a robot/i.test(html)) {
+        throw new Error('Google Scholar returned a bot-check page')
+      }
+      const data = parseScholarHtml(html)
+      cache = data
+      return data
+    } catch (error) {
+      lastError = error
+      if (attempt < retries) {
+        await sleep(attempt * 2000)
+      }
+    } finally {
+      clearTimeout(timer)
     }
-    const html = await res.text()
-    if (!html.includes('gsc_rsb_st') && /captcha|unusual traffic|not a robot/i.test(html)) {
-      throw new Error('Google Scholar returned a bot-check page')
-    }
-    const data = parseScholarHtml(html)
-    cache = data
-    return data
-  } finally {
-    clearTimeout(timer)
   }
+  throw lastError
 }

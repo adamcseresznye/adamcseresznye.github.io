@@ -97,32 +97,44 @@ async function fetchJson(url, signal) {
   return res.json()
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 export async function fetchOpenAlexStats({
   maxAgeMs = 6 * 60 * 60 * 1000,
   timeoutMs = 15000,
   force = false,
+  retries = 3,
 } = {}) {
   if (!force && cache && Date.now() - new Date(cache.fetchedAt).getTime() < maxAgeMs) {
     return cache
   }
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    const author = await fetchJson(
-      `https://api.openalex.org/authors/${OPENALEX_ORCID_URL}`,
-      controller.signal,
-    )
-    const authorId = String(author.id || '').split('/').pop()
-    if (!authorId) throw new Error('OpenAlex author ID missing')
-    const works = await fetchJson(
-      `https://api.openalex.org/works?filter=author.id:${authorId}&per-page=100&sort=publication_year:desc&select=${WORKS_SELECT}`,
-      controller.signal,
-    )
-    const data = parseOpenAlexData(author, works)
-    cache = data
-    return data
-  } finally {
-    clearTimeout(timer)
+  let lastError
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeoutMs)
+    try {
+      const author = await fetchJson(
+        `https://api.openalex.org/authors/${OPENALEX_ORCID_URL}`,
+        controller.signal,
+      )
+      const authorId = String(author.id || '').split('/').pop()
+      if (!authorId) throw new Error('OpenAlex author ID missing')
+      const works = await fetchJson(
+        `https://api.openalex.org/works?filter=author.id:${authorId}&per-page=100&sort=publication_year:desc&select=${WORKS_SELECT}`,
+        controller.signal,
+      )
+      const data = parseOpenAlexData(author, works)
+      cache = data
+      return data
+    } catch (error) {
+      lastError = error
+      if (attempt < retries) {
+        await sleep(attempt * 2000)
+      }
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  throw lastError
 }
