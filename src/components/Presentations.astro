@@ -9,9 +9,14 @@ import {
 interface Group {
   year: number
   items: Presentation[]
+  countLabel: string
 }
 
-function groupByYear(items: Presentation[]): Group[] {
+function plural(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`
+}
+
+function groupByYear(items: Presentation[], noun: string): Group[] {
   const groups = new Map<number, Presentation[]>()
   for (const item of [...items].sort((a, b) => b.year - a.year)) {
     const list = groups.get(item.year) ?? []
@@ -21,6 +26,7 @@ function groupByYear(items: Presentation[]): Group[] {
   return [...groups.entries()].map(([year, groupItems]) => ({
     year,
     items: groupItems,
+    countLabel: plural(groupItems.length, noun),
   }))
 }
 
@@ -45,11 +51,12 @@ const sections = [
     items: posterPresentations,
   },
 ].map((section) => {
-  const groups = groupByYear(section.items)
+  const groups = groupByYear(section.items, section.noun)
   const years = groups.map((g) => g.year)
   const yearRange =
     years.length > 1 ? `${Math.min(...years)}–${Math.max(...years)}` : `${years[0]}`
-  return { ...section, groups, yearRange }
+  const countLabel = plural(section.items.length, section.noun)
+  return { ...section, groups, countLabel, yearRange }
 })
 ---
 
@@ -68,11 +75,7 @@ const sections = [
               {section.title}
             </h2>
           </div>
-          <span class="font-mono text-sm text-neutral-400">
-            {section.items.length} {section.noun}
-            {section.items.length === 1 ? '' : 's'} · {section.yearRange}
-            {section.note ? ` · ${section.note}` : ''}
-          </span>
+          <span class="font-mono text-sm text-neutral-400">{`${section.countLabel} · ${section.yearRange}${section.note ? ` · ${section.note}` : ''}`}</span>
         </div>
 
         {section.groups.map((group) => (
@@ -82,8 +85,7 @@ const sections = [
                 {group.year}
               </p>
               <p class="mt-2 font-mono text-xs tracking-[0.14em] text-neutral-500 uppercase">
-                {group.items.length} {section.noun}
-                {group.items.length === 1 ? '' : 's'}
+                {group.countLabel}
               </p>
             </div>
             <div class="flex flex-col gap-6 md:gap-7">

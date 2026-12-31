@@ -1,0 +1,43 @@
+---
+import { researchProfiles } from '~/data/profiles'
+---
+
+<section class="mx-auto mt-8 w-full max-w-4xl" aria-label="Research profiles">
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <span
+      class="flex shrink-0 items-center gap-2.5 font-mono text-sm font-medium tracking-[0.14em] text-neutral-400 uppercase"
+    >
+      <span class="size-2 bg-accent" aria-hidden="true"></span>
+      Profiles
+    </span>
+    <ul class="flex flex-wrap gap-2.5">
+      {
+        researchProfiles.map((profile) => (
+          <li>
+            <a
+              href={profile.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-2 border border-white/10 bg-[#0b0b0b] px-3.5 py-2 font-mono text-sm tracking-[0.04em] text-neutral-200 no-underline transition-colors hover:border-[#f77519]/50 hover:text-white"
+            >
+              {profile.name}
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 27 27"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-3 text-[#f77519] transition-transform duration-300 group-hover:rotate-45"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.85715 3.85715H19.2857L23.0553 7.64066L17.5163 13.1595L22.8462 17.5055V23.1429H17.5055V13.1703L7.65696 22.9832L3.8874 19.2L13.9259 9.19781H3.85715V3.85715Z"
+                  fill="currentColor"></path>
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
